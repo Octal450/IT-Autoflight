@@ -69,6 +69,55 @@ The modes used by the autothrottle. Autothrottle modes are coupled to the vertic
 * THR LIM: The throttles are slowly driven to the thrust limit for speed on pitch climbs. In takeoff or go around modes, the throttles are driven to the thrust limit at a faster speed.
 * CLAMP: The throttle servos are not being moved and the levers can be adjusted by the pilot.
 
+## How the ITAF Project Works
+
+IT Autoflight was created primarily to allow @Octal450 to create autopilots for various different aircraft, all built on the same base code. This base code, the "core" of ITAF, was later extended into the full customizable and configurable version, the full IT Autoflight System.
+
+The full IT Autoflight System consists of the ITAF core, and glue logic to hook it up to its included dialog, example MCP, and customization logic. This allows aircraft developers to quickly insert it into an aircraft, either temporarily, before customizing it better to their aircraft, or permanently, by using ITAF's configurability to make it behave as it should for their aircraft.
+
+@Octal450 has used the ITAF core to build the autoflight systems for the MD-11, MD-80, and A320-family, amongst others. As these custom versions are based on the same ITAF core as with the full customizable version, improvements can be quickly and easily rolled out to the different implementations at once.
+
+If a required feature of customization is missing, it is strongly recommended to open an issue [here](https://github.com/Octal450/IT-Autoflight/issues) as a feature request, so that support can be added in the customizable version as well as any required changes to the ITAF core, enhancing the implementation for everyone using ITAF-based autoflight systems.
+
+Customizing the full version of ITAF to suit an aircraft usually involves removal of customizability options in favor of hard coding aircraft-specific logic. By using the full version as a starting point, this can be done in stages, rather than trying to build everything at once using the ITAF core. For this reason, the ITAF core code is not provided, only the full customizable version.
+
+### Custom ITAF-Based Systems
+
+**Advantages:**
+* Tightly integrated autoflight code.
+* Support nearly any behavior of the real aircraft.
+
+**Disadvantages:**
+* Requires intricate knowledge of how the ITAF core functions.
+* Requires manual code updates to track improvements to ITAF.
+* May be difficult to accomplish without breaking the ITAF core logic.
+
+**Steps to implement:**
+1. Install the full ITAF system to your aircraft.
+2. Tune the controllers if needed to match your flight model.
+3. Set customizations as required to match your aircraft as closely as possible.
+4. Provide any feedback to @Octal450 if any functionality cannot be easily implemented.
+5. Begin removing customizable code in favor of hard-coded aircraft-specific behavior.
+6. You are now left with a version of ITAF customized to your aircraft, built off the ITAF core.
+
+### Full ITAF Systems
+
+**Advantages:**
+* Easier to install to aircraft.
+* Plug-and-play updates as ITAF improves.
+
+**Disadvantages:**
+* Not all aircraft-specific behavior may be available.
+* May need to ask @Octal450 to add more customization options.
+* Can require extra code gluing full ITAF to aircraft systems.
+
+**Steps to implement:**
+1. Install the full ITAF system to your aircraft.
+2. Tune the controllers if needed to match your flight model.
+3. Set customizations as required to match your aircraft as closely as possible.
+4. Provide any feedback to @Octal450 if any functionality is not supported by customizations.
+5. You are now left with the full version of ITAF customized to your aircraft.
+
 ## Installation Instructions
 
 ### Installing
@@ -414,7 +463,7 @@ ITAF supports calling custom functions for a custom FMA. That way you don't need
 
 You need to enable the custom-fma setting in the config module. Then, add the Custom FMA nasal file in the itaf namespace:
 
-ITAF includes an optional [custom-fma.nas](https://github.com/Octal450/IT-Autoflight/blob/master/Custom%20FMA/custom-fma.nas) file as an example. It is in the Custom FMA folder, copy it to the Nasal folder in your aircraft.
+ITAF includes an optional [custom-fma.nas](Custom%20FMA/custom-fma.nas) file as an example. It is in the Custom FMA folder, copy it to the Nasal folder in your aircraft.
 Find the `<nasal>` area, which is outside `<sim></sim>`.
 Find where you added `<itaf></itaf>` to `<nasal></nasal>`
 Add the custom-fma.nas as shown:
